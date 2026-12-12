@@ -19,16 +19,17 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Sage color palette, defined once so it's easy to change later */
+/* Color palette (spruce blue on cream), defined once so it's easy to change later.
+   Until 1.0.2 the accent was sage green (#7d9a7e / #4f6b52). */
 :root {
-  --primary: #7d9a7e;
-  --primary-dark: #4f6b52;
+  --primary: #5d8aa0;
+  --primary-dark: #2f5a70;
   --background: #faf6ee;
   --card: #fffdf8;
   --text: #3b3a36;
   --text-muted: #7a766c;
   --border: #e6dfd0;
-  /* Mixed from the colors above (not new colors): a light sage tint for
+  /* Mixed from the colors above (not new colors): a light spruce tint for
      highlighted areas, and a soft shadow */
   --primary-light: color-mix(in srgb, var(--primary) 14%, var(--card));
   --shadow: color-mix(in srgb, var(--primary-dark) 14%, transparent);
@@ -95,7 +96,7 @@ p.subtitle {
   font-weight: 600;
   color: #ffffff;
   text-decoration: none;
-  background: var(--primary-dark); /* White text needs the dark green: 5.9:1 contrast (sage was only 3.09:1) */
+  background: var(--primary-dark); /* White text needs the dark accent: about 7.6:1 contrast */
   border: none;
   border-radius: 14px;
   cursor: pointer;
@@ -196,7 +197,7 @@ body.page-top {
   margin-bottom: 12px;
 }
 
-/* Mom's three goals, shown as soft sage pills */
+/* Mom's three goals, shown as soft tinted pills */
 .goals {
   display: flex;
   flex-wrap: wrap;
@@ -388,4 +389,52 @@ body.page-top {
 .settings-button:focus-visible {
   outline: 3px solid var(--primary-dark);
   outline-offset: 2px;
+}
+
+/* ---------- Tab bar (Plan · Today · Progress), added by app-nav.js ---------- */
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+}
+
+.tab[aria-current="page"] {
+  color: var(--primary-dark);
+  font-weight: 600;
+  background: var(--primary-light);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Room for the tab bar below the last thing on the page */
+body.has-tab-bar main {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
 }
